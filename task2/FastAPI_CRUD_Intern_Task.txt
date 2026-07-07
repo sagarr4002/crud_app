@@ -1,0 +1,58 @@
+Task
+Build a CRUD REST API with FastAPI
+Objective
+Build a backend-only CRUD API from scratch using FastAPI, then test every endpoint using Postman.
+Requirements
+Choose one resource
+Keep it simple. Pick a single entity, for example:
+Books
+Students
+Products
+Tasks
+Tech stack
+FastAPI
+SQLite or PostgreSQL (SQLite is fine for simplicity)
+SQLAlchemy (or SQLModel) for ORM
+Pydantic models for request/response validation
+Part 1 — Project Setup
+Set up a FastAPI project with a proper folder structure:
+app/├── main.py├── models.py       # DB models├── schemas.py      # Pydantic schemas├── database.py     # DB connection/session└── crud.py         # DB operations
+Connect to SQLite/Postgres and create the table.
+Part 2 — Implement CRUD Endpoints
+Method
+Endpoint
+Description
+POST
+/items
+Create a new item
+GET
+/items
+List all items (support pagination: ?skip=0&limit=10)
+GET
+/items/{id}
+Get a single item by ID
+PUT
+/items/{id}
+Update an item
+DELETE
+/items/{id}
+Delete an item
+Requirements:
+Use Pydantic models for request validation (e.g., required fields, types).
+Return proper HTTP status codes (200, 201, 404, 422, etc.)
+Return a clear error message if an item is not found (404).
+Add basic field validation (e.g., name can't be empty, price must be positive — pick 1-2 relevant to your resource).
+Part 3 — Test with Postman
+Create a Postman collection with one request per endpoint.
+Use environment variables for base_url.
+Add basic test scripts to check status codes and response structure.
+Test edge cases: invalid ID, missing required field, deleting a non-existent item.
+Export the collection.
+Part 4 — Deliverable
+Submit:
+GitHub repo link (or zip) with the code
+Exported Postman collection (JSON)
+A short README with:
+How to run the project locally
+Sample curl or Postman screenshot for one endpoint
+Any assumptions made

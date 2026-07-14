@@ -1,0 +1,39 @@
+Intern Task — Phase 2
+Auth & Relationships
+Objective
+Extend the existing CRUD API to support user authentication (JWT) and a related resource, so the app models a real ownership relationship (e.g., a User owns many Items).
+Part 1 — Add a User Model
+Create a User table with:
+id
+email (unique)
+hashed_password
+created_at
+Add endpoints:
+POST /auth/register — create a user (hash password with passlib/bcrypt, never store plaintext)
+POST /auth/login — verify credentials, return a JWT access token
+Part 2 — JWT Authentication
+Use python-jose (or pyjwt) to issue signed JWTs on login (include sub = user id/email, exp).
+Add a dependency (get_current_user) that:
+Extracts the token from the Authorization: Bearer <token> header
+Decodes/validates it
+Fetches and returns the user, or raises 401 if invalid/expired
+Protect existing CRUD endpoints — require a valid token to create/update/delete (reads can stay public or also be protected, your call).
+Part 3 — Add the Relationship
+Add a user_id foreign key to your existing resource table (e.g., items.user_id → users.id).
+When a logged-in user creates an item, auto-assign user_id from the token — don't accept it from the request body.
+Add a new endpoint: GET /users/me/items — returns only the items owned by the current logged-in user.
+Update PUT/DELETE on the resource so a user can only modify/delete their own items (return 403 if they try to touch someone else's).
+Part 4 — Test with Postman
+Add /auth/register and /auth/login requests to the collection.
+Use a Postman script on the login request to auto-save the returned token into an environment variable.
+Set the collection/folder-level Authorization to Bearer token using that variable, so all protected requests use it automatically.
+Test:
+Creating an item without a token → 401
+Creating an item with a token → succeeds, user_id is correctly set
+Trying to delete another user's item → 403
+Expired/invalid token → 401
+Part 5 — Deliverable
+Submit:
+Updated repo
+Updated Postman collection (JSON) with auth flow included
+README addition: how login/token flow works, and how to test protected routes
